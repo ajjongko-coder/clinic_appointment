@@ -1,0 +1,227 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Clinic Appointment API",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost",
+            "description": "Local"
+        }
+    ],
+    "paths": {
+        "/api/v1/prescriptions": {
+            "get": {
+                "tags": [
+                    "Prescriptions"
+                ],
+                "summary": "List prescriptions",
+                "operationId": "49b6d60e44903cf4e4c2198ae8306e0e",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Prescriptions"
+                ],
+                "summary": "Create prescription",
+                "operationId": "0ea8de090fdb729fba5c171dc603a7ac",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "appointment_id",
+                                    "doctor_id",
+                                    "patient_id",
+                                    "medication"
+                                ],
+                                "properties": {
+                                    "appointment_id": {
+                                        "type": "integer",
+                                        "example": 12
+                                    },
+                                    "doctor_id": {
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "patient_id": {
+                                        "type": "integer",
+                                        "example": 7
+                                    },
+                                    "medication": {
+                                        "type": "string",
+                                        "example": "Amoxicillin 500mg"
+                                    },
+                                    "dosage": {
+                                        "type": "string",
+                                        "example": "1 capsule"
+                                    },
+                                    "frequency": {
+                                        "type": "string",
+                                        "example": "3x daily"
+                                    },
+                                    "instructions": {
+                                        "type": "string",
+                                        "example": "After meals for 7 days"
+                                    },
+                                    "issued_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-11-06"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/prescriptions/{id}": {
+            "get": {
+                "tags": [
+                    "Prescriptions"
+                ],
+                "summary": "Get prescription",
+                "operationId": "0a70e02e7d3d300b9c3600b23d1e6a92",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Prescriptions"
+                ],
+                "summary": "Delete prescription",
+                "operationId": "2c48a22eeaec351daed984e9901f02a9",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Prescriptions"
+                ],
+                "summary": "Update prescription",
+                "operationId": "0980413ac513d773d8195bea0b808702",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "medication": {
+                                        "type": "string"
+                                    },
+                                    "dosage": {
+                                        "type": "string"
+                                    },
+                                    "frequency": {
+                                        "type": "string"
+                                    },
+                                    "instructions": {
+                                        "type": "string"
+                                    },
+                                    "issued_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Prescriptions",
+            "description": "Manage prescriptions"
+        }
+    ]
+}
